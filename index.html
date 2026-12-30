@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI VIDEO STUDIO</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #ffffff;
+  color: #111111;
+}
+
+header {
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #777777;
+}
+
+nav a {
+  margin-left: 20px;
+  color: #111;
+  text-decoration: none;
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 20px 35px;
+}
+
+.hero h1 {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: #777;
+  font-size: 17px;
+}
+
+.container {
+  max-width: 750px;
+  margin: auto;
+  padding: 25px;
+}
+
+.card {
+  border: 1px solid #dddddd;
+  border-radius: 15px;
+  padding: 25px;
+  margin-bottom: 25px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 15px;
+  border: 1px solid #cccccc;
+  border-radius: 9px;
+  font-size: 16px;
+  resize: vertical;
+}
+
+button {
+  background: #111111;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 14px 22px;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+button:hover {
+  background: #444444;
+}
+
+input, select {
+  padding: 12px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  width: 100%;
+  margin-bottom: 15px;
+  background: white;
+}
+
+#preview {
+  width: 100%;
+  max-height: 350px;
+  display: none;
+  margin-top: 15px;
+  border-radius: 10px;
+}
+
+.status {
+  padding: 15px;
+  background: #f3f3f3;
+  border-radius: 8px;
+  margin-top: 15px;
+  display: none;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #888;
+  border-top: 1px solid #eee;
+}
+
+@media(max-width:600px) {
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  nav {
+    display: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">AI VIDEO <span>STUDIO</span></div>
+  <nav>
+    <a href="#generator">Créer</a>
+    <a href="#image">Image</a>
+    <a href="#about">À propos</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Transformez vos idées en vidéos</h1>
+  <p>Votre imagination, propulsée par l'intelligence artificielle.</p>
+</section>
+
+<main class="container">
+
+<section class="card" id="generator">
+  <h2>Text to Video</h2>
+
+  <label>Décrivez votre vidéo</label>
+
+  <textarea id="prompt"
+  placeholder="Exemple : Un lion majestueux marchant dans le désert du Sahara au coucher du soleil..."></textarea>
+
+  <label style="margin-top:20px;">Style vidéo</label>
+
+  <select id="style">
+    <option>Cinématographique</option>
+    <option>Réaliste</option>
+    <option>Animation 3D</option>
+    <option>Anime</option>
+    <option>Motion Design</option>
+  </select>
+
+  <button onclick="generateVideo()">
+    Générer ma vidéo
+  </button>
+
+  <div class="status" id="status"></div>
+</section>
+
+<section class="card" id="image">
+  <h2>Image to Video</h2>
+
+  <p>Importez une image pour préparer son animation.</p>
+
+  <input type="file" id="imageInput" accept="image/*">
+
+  <img id="preview" alt="Aperçu de votre image">
+
+  <button onclick="prepareImage()">
+    Préparer mon image
+  </button>
+</section>
+
+<section class="card">
+  <h2>Mes créations</h2>
+  <p id="gallery">
+    Vos futures créations apparaîtront ici.
+  </p>
+</section>
+
+<section class="card" id="about">
+  <h2>À propos</h2>
+  <p>
+    AI VIDEO STUDIO est une plateforme dédiée
+    à la création vidéo assistée par intelligence artificielle.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  © 2026 AI VIDEO STUDIO — Tous droits réservés.
+</footer>
+
+<script>
+
+function generateVideo() {
+  const prompt = document.getElementById("prompt").value;
+  const style = document.getElementById("style").value;
+  const status = document.getElementById("status");
+
+  if (!prompt.trim()) {
+    alert("Veuillez décrire votre vidéo.");
+    return;
+  }
+
+  status.style.display = "block";
+  status.innerHTML =
+    "Votre description est prête ! Style : " +
+    style +
+    ". Le moteur de génération vidéo IA doit encore être connecté.";
+}
+
+document.getElementById("imageInput").addEventListener("change", function(event) {
+  const file = event.target.files[0];
+
+  if (file) {
+    const preview = document.getElementById("preview");
+    preview.src = URL.createObjectURL(file);
+    preview.style.display = "block";
+  }
+});
+
+function prepareImage() {
+  const file = document.getElementById("imageInput").files[0];
+
+  if (!file) {
+    alert("Veuillez d'abord importer une image.");
+    return;
+  }
+
+  alert("Image importée avec succès ! Le moteur vidéo sera connecté dans une prochaine étape.");
+}
+
+</script>
+
+</body>
+</html>
